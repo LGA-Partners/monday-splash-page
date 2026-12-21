@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LGA Partners — Welcome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --ink: #1c1c1e;
+    --muted: #6b6b70;
+    --rule: #cfcdc7;
+    --accent: #8a7a5c; /* single restrained accent */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Figtree, Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+  header, footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px clamp(20px, 5vw, 64px);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px clamp(20px, 5vw, 64px);
+  }
+  .rule {
+    width: min(480px, 70vw);
+    height: 1px;
+    background: var(--rule);
+    transform: scaleX(0);
+    transform-origin: center;
+    animation: draw 1.4s cubic-bezier(.2,.7,.2,1) .3s forwards;
+  }
+  .rule.top { margin-bottom: clamp(28px, 5vh, 56px); }
+  .rule.bottom { margin-top: clamp(28px, 5vh, 56px); }
+  h1 {
+    font-family: Poppins, Roboto, sans-serif;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: clamp(28px, 5.4vw, 72px);
+    line-height: 1.1;
+    max-width: 16ch;
+  }
+  .tagline {
+    margin-top: 22px;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    font-size: clamp(11px, 1.3vw, 14px);
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .cities {
+    margin-top: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-size: clamp(11px, 1.2vw, 13px);
+    color: var(--ink);
+  }
+  .motto {
+    margin-top: clamp(22px, 4vh, 40px);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .fade {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: rise 1s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .d1 { animation-delay: .5s; }
+  .d2 { animation-delay: .9s; }
+  .d3 { animation-delay: 1.3s; }
+  .d4 { animation-delay: 1.7s; }
+  footer { font-size: 11px; color: var(--muted); letter-spacing: 0.22em; }
+  footer span:first-child { color: var(--ink); }
+
+  @keyframes draw { to { transform: scaleX(1); } }
+
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  @media (max-width: 640px) {
+    header { flex-direction: column; gap: 16px; }
+    footer { flex-direction: column; gap: 10px; text-align: center; }
+  }
+  /* Photo background strip */
+  .photo-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  .photo-track {
+    display: flex;
+    height: 100vh;
+    width: max-content;
+    animation: photo-scroll 120s linear infinite;
+  }
+  .photo-tile {
+    flex: 0 0 auto;
+    height: 100vh;
+    width: 60vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: transparent;
+  }
+  .photo-wash {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(250, 249, 246, 0.12);
+    pointer-events: none;
+  }
+  /* Soft localized backings so text stays readable over the photos */
+  main, header, footer {
+    position: relative;
+  }
+  main::before {
+    content: "";
+    position: absolute;
+    inset: -8% -12%;
+    z-index: -1;
+    background: radial-gradient(ellipse at center, rgba(250,249,246,0.9) 0%, rgba(250,249,246,0.75) 45%, rgba(250,249,246,0) 75%);
+    pointer-events: none;
+  }
+
+  header::before, footer::before {
+    content: "";
+    position: absolute;
+    inset: 0 -20px;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgba(250,249,246,0.85), rgba(250,249,246,0));
+    pointer-events: none;
+  }
+  footer::before {
+    background: linear-gradient(to top, rgba(250,249,246,0.85), rgba(250,249,246,0));
+  }
+  @keyframes photo-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .photo-track { animation-play-state: paused; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; opacity: 1 !important; transform: none !important; }
+    .rule { transform: none; }
+    .photo-bg { opacity: 0.5; }
+    .photo-track { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="photo-bg" aria-hidden="true">
+    <div class="photo-track">
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2025/10/240713_Exterior_HollywoodPark_Inglewood_StoreOpening_001-Large.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2022/08/AN0A4188-e1780073292186.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2024/05/APID-1E.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2025/10/LGA-Office-Puskaric-Huang-Photography-scaled-e1780075438293.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2025/10/74-2.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2025/10/HeritageHighlands-08.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2021/10/2021_03_03_PopHeinz30_A.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2025/10/LGA-Partners-Bucknell-University-Puskaric-Huang-Photography-1-1.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2021/06/airport-retail-gotham-news-01-exterior-1.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2025/10/Moonshot-14-1.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2025/10/240713_Exterior_HollywoodPark_Inglewood_StoreOpening_001-Large.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2022/08/AN0A4188-e1780073292186.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2024/05/APID-1E.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2025/10/LGA-Office-Puskaric-Huang-Photography-scaled-e1780075438293.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2025/10/74-2.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2025/10/HeritageHighlands-08.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2021/10/2021_03_03_PopHeinz30_A.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2025/10/LGA-Partners-Bucknell-University-Puskaric-Huang-Photography-1-1.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2021/06/airport-retail-gotham-news-01-exterior-1.jpg')"></div>
+      <div class="photo-tile" style="background-image:url('https://lga-partners.com/wp-content/uploads/2025/10/Moonshot-14-1.jpg')"></div>
+    </div>
+  </div>
+  <div class="photo-wash" aria-hidden="true"></div>
+  <header>
+    <div class="wordmark">LGA Partners</div>
+  </header>
+
+  <main>
+    <div class="rule top"></div>
+    <h1 class="fade d1">Welcome to monday.com</h1>
+    <p class="tagline fade d2">Architecture + Interior Design</p>
+    <p class="cities fade d2">Pittsburgh &nbsp;·&nbsp; Cleveland</p>
+    <p class="motto fade d3">Design that works</p>
+    <div class="rule bottom"></div>
+  </main>
+
+  <footer>
+    <span>lga-partners.com</span>
+  </footer>
+</body>
+</html>
